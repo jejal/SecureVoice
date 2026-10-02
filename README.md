@@ -1,34 +1,80 @@
-## SecureVoice
+# 🎙️ SecureVoice: AI Anti-Phishing Solution
 
-### 📌 주제
+> **MFCC 기반 음성 특징과 Deep Neural Network를 활용한 AI 합성 음성 탐지 프로젝트**
 
-- **SecureVoice: AI Anti-Phishing Solution**
+생성형 AI 기반 Voice Cloning 기술의 악용 가능성에 대응하기 위해  
+**실제 음성(Real Voice)과 AI 합성 음성(Fake Voice)을 판별하는 딥러닝 모델**을 구현하고, 실시간 음성 탐지 PoC를 개발했습니다.
 
-<br>
+---
 
-### 📌 진행 목적
+## 📌 Project Overview
 
-- **딥보이스를 악용한 범죄 피해 감소**를 위해 **실시간 탐지**로 적용 가능한 모델 구현
+- **주제:** AI 합성 음성 기반 Voice Phishing 위협 탐지
+- **인원:** 3인 팀 프로젝트
+- **역할:** Team Leader · Deep Learning
+- **성과:** 제5회 정보보호학과 소학회 연합 세미나 우수 프로젝트상 수상
 
-<br>
+---
 
-### 📌 진행 과정
+## 📊 Dataset
 
-### 1. 데이터 수집 및 전처리
+| Class | Description | Samples |
+|---|---|---:|
+| Fake Voice | AI 음성 합성 플랫폼으로 생성한 합성 음성 | 410 |
+| Real Voice | 팀에서 직접 녹음한 실제 음성 | 340 |
+| **Total** |  | **750** |
 
-#### MFCC Feature 추출
+모든 음성 데이터를 WAV 형식으로 통일하고, `Librosa`를 이용해 각 음성에서 **13개의 MFCC 특징**을 추출했습니다.
 
+> 개인정보 보호를 위해 원본 음성 데이터셋은 공개 저장소에 포함하지 않습니다.
 
-### 2. 모델 설계 및 학습
+---
 
-#### DNN(Deep Neural Network) 활용
+## 🔬 Methodology
 
+```text
+Voice Dataset
+      ↓
+WAV Preprocessing
+      ↓
+13 MFCC Feature Extraction
+      ↓
+DNN Binary Classification
+      ↓
+Real / Fake Detection
+```
 
-### 3. 모델 평가 및 결과 분석
+분류 모델은 **128 → 64 → 1 구조의 DNN**으로 구성했으며, 과적합 완화를 위해 각 Hidden Layer에 **Dropout(0.3)**을 적용했습니다.
 
-#### 테스트 손실 및 정확도 분석
+실시간 탐지 PoC에서는 `PyAudio`로 **16 kHz 음성을 10초간 입력**받아 MFCC 특징을 추출한 뒤 학습된 모델을 통해 Real/Fake를 판별합니다.
 
+---
 
-### 4. 실시간 기능 구현
+## 📈 Results
 
-#### Python `pyaudio` 라이브러리 활용
+| Metric | Result |
+|---|---:|
+| **Test Accuracy** | **98.65%** |
+| Test Loss | 0.0488 |
+
+> 위 결과는 프로젝트에서 구축한 750개 음성 데이터셋을 기준으로 측정한 결과이며, 실제 환경에서의 일반화 성능을 의미하지 않습니다.
+
+---
+
+## 🛠️ Tech Stack
+
+`Python` · `TensorFlow` · `Keras` · `Librosa` · `PyAudio` · `NumPy` · `Scikit-learn` · `Google Colab` · `Jupyter Notebook`
+
+---
+
+## 📂 Repository
+
+```text
+SecureVoice/
+├── README.md
+├── securevoice_training_pipeline.ipynb
+└── securevoice_realtime_detection.ipynb
+```
+
+- **securevoice_training_pipeline.ipynb** — 데이터 로딩, MFCC 특징 추출, DNN 학습 및 성능 평가
+- **securevoice_realtime_detection.ipynb** — PyAudio 기반 실시간 음성 입력 및 Real/Fake 탐지 PoC
