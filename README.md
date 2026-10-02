@@ -44,7 +44,7 @@ DNN Binary Classification
 Real / Fake Detection
 ```
 
-분류 모델은 **128 → 64 → 1 구조의 DNN**으로 구성했으며, 과적합 완화를 위해 각 Hidden Layer에 **Dropout(0.3)**을 적용했습니다.
+분류 모델은 **128 → 64 → 1 구조의 DNN**으로 구성했으며, 과적합 완화를 위해 각 Hidden Layer에 **Dropout(0.3)** 을 적용했습니다.
 
 실시간 탐지 PoC에서는 `PyAudio`로 **16 kHz 음성을 10초간 입력**받아 MFCC 특징을 추출한 뒤 학습된 모델을 통해 Real/Fake를 판별합니다.
 
@@ -63,7 +63,13 @@ Real / Fake Detection
 
 ## 🛠️ Tech Stack
 
-`Python` · `TensorFlow` · `Keras` · `Librosa` · `PyAudio` · `NumPy` · `Scikit-learn` · `Google Colab` · `Jupyter Notebook`
+<img src="https://img.shields.io/badge/python-%233776AB.svg?&style=for-the-badge&logo=python&logoColor=white">
+<img src="https://img.shields.io/badge/tensorflow-%23FF6F00.svg?&style=for-the-badge&logo=tensorflow&logoColor=white">
+<img src="https://img.shields.io/badge/keras-%23D00000.svg?&style=for-the-badge&logo=keras&logoColor=white">
+<img src="https://img.shields.io/badge/numpy-%23013243.svg?&style=for-the-badge&logo=numpy&logoColor=white">
+<img src="https://img.shields.io/badge/scikit--learn-%23F7931E.svg?&style=for-the-badge&logo=scikit-learn&logoColor=black">
+<img src="https://img.shields.io/badge/google%20colab-%23F9AB00.svg?&style=for-the-badge&logo=google%20colab&logoColor=black">
+<img src="https://img.shields.io/badge/jupyter-%23F37626.svg?&style=for-the-badge&logo=jupyter&logoColor=white">
 
 ---
 
